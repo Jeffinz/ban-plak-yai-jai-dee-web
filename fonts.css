@@ -1,0 +1,6 @@
+/* ABOUTME: @font-face rules for the Sarabun fonts, kept outside the Vite bundle on purpose. */
+/* ABOUTME: Vite inlines unquoted absolute url()s, which break when the folder path contains "(" or ")". */
+@font-face { font-family: 'TH Sarabun IT๙'; src: url('fonts/sarabun-it9.ttf'); font-weight: normal; }
+@font-face { font-family: 'TH Sarabun IT๙'; src: url('fonts/sarabun-it9-bold.ttf'); font-weight: bold; }
+@font-face { font-family: 'TH SarabunPSK'; src: url('fonts/sarabun-psk.ttf'); font-weight: normal; }
+@font-face { font-family: 'TH SarabunPSK'; src: url('fonts/sarabun-psk-bold.ttf'); font-weight: bold; }
