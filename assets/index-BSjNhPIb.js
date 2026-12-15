@@ -605,7 +605,7 @@ Input: `+this.err.str)}[Symbol.iterator](){return this._index=0,{next:function()
 
     <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
     </Relationships>
-`);return this.appendRelationships(n.root(),t),{fileName:e,xmlString:n.toString({prettyPrint:!0})}})}createNumbering(e,t){return this.lastNumberingId+=1,this.numberingObjects.push({numberingId:this.lastNumberingId,type:e,properties:t}),this.lastNumberingId}createFont(e){let t=Ll(e,this.font);return this.fontTableObjects.push(t),t.fontName}createMediaFile(e){let t=e.match(/^data:([A-Za-z-+\/]+);base64,(.+)$/);if(t.length!==3)throw Error(`Invalid base64 string`);let n=t[2],r=t[1].match(/\/(.*?)$/)[1]===`octet-stream`?`png`:t[1].match(/\/(.*?)$/)[1],i=`image-${Rl()}.${r}`;return this.lastMediaId+=1,{id:this.lastMediaId,fileContent:n,fileNameWithExtension:i}}createDocumentRelationships(e=`document`,t,n,r=`External`){let i=this.relationships.find(t=>t.fileName===e),a=1;i?(a=i.lastRelsId+1,i.lastRelsId=a):(i={fileName:e,lastRelsId:a,rels:[]},this.relationships.push(i));let o;switch(t){case na:o=$.hyperlinks;break;case ra:o=$.images;break;case $i:o=$.headers;break;case ea:o=$.footers;break;case ta:o=$.themes}return i.rels.push({relationshipId:a,type:o,target:n,targetMode:r}),a}async generateHeaderXML(e){let{id:t,xml:n}=await this.generateSectionXML(e,`header`);return{headerId:t,headerXML:n}}async generateFooterXML(e){let{id:t,xml:n}=await this.generateSectionXML(e,`footer`);return{footerId:t,footerXML:n}}},Wl=(0,xi.default)({VNode:yi.default,VText:bi.default}),Gl=(e,t)=>({...e,...t}),Kl=e=>{let t;if(ps.test(e)){let n=e.match(ps);t=bs(Number(n[1]))}else t=e||null;return t},ql=(e,t)=>{let n={};if(typeof e==`object`&&e){let r=n;Object.keys(e).forEach(t=>{let n=e[t];if(ds.test(n)){let e=n.match(ds);r[t]=ws(Number(e[1]))}else if(ms.test(n)){let e=n.match(ms);r[t]=ks(Number(e[1]))}else if(hs.test(n)){let e=n.match(hs);r[t]=Ds(Number(e[1]))}else(e[t]||e[t]===0)&&(r[t]=e[t])}),n={...t,...r}}else n=null;return n},Jl=e=>{let t={...e};return Object.keys(e).forEach(n=>{switch(n){case`pageSize`:case`margins`:t[n]=ql(e[n],Yi[n]);break;case`fontSize`:case`complexScriptFontSize`:t[n]=Kl(e[n])}}),t};async function Yl(e,t,n,r,i){let a=Gl(Yi,Jl(n));a.header&&!r&&(r=Xi),a.footer&&!i&&(i=Xi),a.decodeUnicode&&(r=Bi(r),t=Bi(t),i=Bi(i));let o=new Ul({zip:e,htmlString:t,...a});if(o.documentXML=await Pl(o),e.folder(Zi).file(`.rels`,(0,Q.create)({encoding:`UTF-8`,standalone:!0},fa).toString({prettyPrint:!0}),{createFolders:!1}),e.folder(`docProps`).file(`core.xml`,o.generateCoreXML(),{createFolders:!1}),o.header&&r){let t=Wl(r);o.relationshipFilename=`header1`;let{headerId:n,headerXML:i}=await o.generateHeaderXML(t);o.relationshipFilename=Qi;let a=`${$i}${n}.xml`,s=o.createDocumentRelationships(o.relationshipFilename,$i,a,ia);e.folder(aa).file(a,i.toString({prettyPrint:!0}),{createFolders:!1}),o.headerObjects.push({headerId:n,relationshipId:s,type:o.headerType})}if(o.footer&&i){let t=Wl(i);o.relationshipFilename=`footer1`;let{footerId:n,footerXML:r}=await o.generateFooterXML(t);o.relationshipFilename=Qi;let a=`${ea}${n}.xml`,s=o.createDocumentRelationships(o.relationshipFilename,ea,a,ia);e.folder(aa).file(a,r.toString({prettyPrint:!0}),{createFolders:!1}),o.footerObjects.push({footerId:n,relationshipId:s,type:o.footerType})}let s=`theme1.xml`;o.createDocumentRelationships(o.relationshipFilename,ta,`${oa}/${s}`,ia),e.folder(aa).folder(oa).file(s,o.generateThemeXML(),{createFolders:!1}),e.folder(aa).file(`document.xml`,o.generateDocumentXML(),{createFolders:!1}).file(`fontTable.xml`,o.generateFontTableXML(),{createFolders:!1}).file(`styles.xml`,o.generateStylesXML(),{createFolders:!1}).file(`numbering.xml`,o.generateNumberingXML(),{createFolders:!1}).file(`settings.xml`,o.generateSettingsXML(),{createFolders:!1}).file(`webSettings.xml`,o.generateWebSettingsXML(),{createFolders:!1});let c=o.generateRelsXML();return c&&Array.isArray(c)&&c.forEach(({fileName:t,xmlString:n})=>{e.folder(aa).folder(Zi).file(`${t}.xml.rels`,n,{createFolders:!1})}),e.file(`[Content_Types].xml`,o.generateContentTypesXML(),{createFolders:!1}),e}var Xl=new Set(`a.abbr.b.bdi.bdo.cite.code.data.del.dfn.em.font.i.img.ins.kbd.mark.q.s.samp.small.span.strike.strong.sub.sup.time.u.var`.split(`.`)),Zl=(e,t)=>/^<\/?([a-zA-Z][\w-]*)/.exec(e.slice(t,t+64))?.[1]?.toLowerCase(),Ql=e=>{try{if(typeof e==`string`||e instanceof String)return String(e).replace(/\n/g,` `).replace(/\r/g,` `).replace(/\r\n/g,` `).replace(/[\t]+\</g,`<`).replace(/\>[\t ]+\</g,(e,t,n)=>{let r=Zl(n,n.lastIndexOf(`<`,t)),i=Zl(n,t+e.length-1);return r&&i&&Xl.has(r)&&Xl.has(i)?`> <`:`><`}).replace(/\>[\t ]+$/g,`>`).split(/(<pre[\s>][\s\S]*?<\/pre>)/i).map((e,t)=>t%2?e:e.replace(/[\t ]{2,}/g,` `)).join(``);throw Error(`invalid html string`)}catch{return null}};async function $l(e,t,n={},r){if(typeof e!=`string`&&!(e instanceof String))throw TypeError(`HTMLtoDOCX: htmlString must be a string`);let i=new vi.default,a=e,o=t,s=r;e&&(a=Ql(a)),t&&(o=Ql(o)),r&&(s=Ql(s)),await Yl(i,a,n,o,s);let c=await i.generateAsync({type:`arraybuffer`});if(Object.prototype.hasOwnProperty.call(globalThis,`Buffer`))return Buffer.from(new Uint8Array(c));if(Object.prototype.hasOwnProperty.call(globalThis,`Blob`))return new Blob([c],{type:`application/vnd.openxmlformats-officedocument.wordprocessingml.document`});throw Error(`Add blob support using a polyfill eg https://github.com/bjornstar/blob-polyfill`)}var eu=15,tu={portrait:{width:11906,height:16838}},nu=e=>e.replace(/&/g,`&amp;`).replace(/</g,`&lt;`).replace(/>/g,`&gt;`),ru=new Set([`TABLE`,`THEAD`,`TBODY`,`TFOOT`,`TR`,`SECTION`,`DIV`,`MAIN`]),iu=[`colspan`,`rowspan`],au=`.no-print, template, button, script`;function ou(e){let t=getComputedStyle(e),n=[];[`center`,`right`,`justify`].includes(t.textAlign)&&n.push(`text-align:${t.textAlign}`),Number(t.fontWeight)>=600&&n.push(`font-weight:bold`);let r=parseFloat(t.marginLeft);return r>0&&![`TD`,`TH`,`TABLE`].includes(e.tagName)&&n.push(`margin-left:${Math.round(r)}px`),[`TD`,`TH`].includes(e.tagName)&&parseFloat(t.borderTopWidth)>0&&n.push(`border:1px solid #000`),n.length?` style="${n.join(`;`)}"`:``}function su(e){return[...e.querySelectorAll(`img`)].map(e=>{let t=Math.min(e.naturalWidth||400,400),n=Math.round(t*((e.naturalHeight||300)/(e.naturalWidth||400)));return`<p style="text-align:center"><img src="${e.src}" width="${t}" height="${n}"></p>`}).join(``)}function cu(e,t){if(e.nodeType===Node.TEXT_NODE){let n=e.parentElement;if(n&&getComputedStyle(n).whiteSpace.startsWith(`pre`)){t.push(nu(e.textContent??``).replace(/\n/g,`<br>`));return}let r=(e.textContent??``).replace(/\s+/g,` `);if(r===` `&&n&&ru.has(n.tagName))return;r.startsWith(` `)&&e.previousSibling&&(r=`\u00A0${r.slice(1)}`),r.endsWith(` `)&&e.nextSibling&&(r=`${r.slice(0,-1)}\u00A0`),t.push(nu(r));return}if(!(e instanceof HTMLElement)||e.matches(au))return;if(e.dataset.photo!==void 0){t.push(su(e));return}if(e.classList.contains(`photo-group`)&&!e.querySelector(`img`)&&[...e.querySelectorAll(`[data-field],[data-col]`)].every(e=>!e.textContent?.trim()))return;if(e.dataset.placeholder!==void 0&&!e.textContent){t.push(nu(e.dataset.placeholder));return}let n=iu.filter(t=>e.hasAttribute(t)).map(t=>` ${t}="${e.getAttribute(t)}"`).join(``),r=e.tagName===`TFOOT`?`tbody`:e.tagName.toLowerCase();r===`br`?t.push(`<br>`):(e.classList.contains(`page`)&&e.previousElementSibling?.classList.contains(`page`)&&t.push(`<div class="page-break" style="page-break-after: always;"></div>`),t.push(`<${r}${n}${ou(e)}>`),e.childNodes.forEach(e=>cu(e,t)),t.push(`</${r}>`))}function lu(e){let t=[];return e.childNodes.forEach(e=>cu(e,t)),t.join(``)}async function uu(e,t){let n=getComputedStyle(t),r=e=>Math.round(parseFloat(e)*eu),i=getComputedStyle(t).fontFamily.split(`,`)[0].replace(/['"]/g,``).trim();return await $l(lu(t),null,{orientation:e.orientation,pageSize:tu.portrait,margins:{top:r(n.paddingTop),right:r(n.paddingRight),bottom:r(n.paddingBottom),left:r(n.paddingLeft),header:709,footer:709,gutter:0},font:i,fontSize:32,complexScriptFontSize:32,lang:`th-TH`,title:e.title})}function du(e,t,n){let r=Math.max(e,t);if(r<=n)return{w:e,h:t};let i=n/r;return{w:Math.round(e*i),h:Math.round(t*i)}}async function fu(e,t=1600){let n=await createImageBitmap(e),{w:r,h:i}=du(n.width,n.height,t),a=document.createElement(`canvas`);a.width=r,a.height=i;let o=a.getContext(`2d`);if(!o)throw Error(`canvas not available`);return o.drawImage(n,0,0,r,i),n.close(),a.toDataURL(`image/jpeg`,.85)}var pu=class extends Error{code;constructor(e,t){super(t),this.code=e,this.name=`StoreError`}};function mu(e){return{version:1,period:{...e},fields:{},lists:{},photos:{}}}function hu(e){return JSON.stringify(e)}var gu=e=>typeof e==`object`&&!!e&&!Array.isArray(e);function _u(e){let t;try{t=JSON.parse(e)}catch{throw new pu(`invalid-file`,`ไฟล์นี้ไม่ใช่ไฟล์ข้อมูลของแอป`)}if(!gu(t))throw new pu(`invalid-file`,`ไฟล์นี้ไม่ใช่ไฟล์ข้อมูลของแอป`);if(t.version!==1)throw typeof t.version==`number`?new pu(`unsupported-version`,`ไฟล์นี้สร้างจากแอปเวอร์ชันอื่น เปิดไม่ได้`):new pu(`invalid-file`,`ไฟล์นี้ไม่ใช่ไฟล์ข้อมูลของแอป`);let n=t.period;if(!(gu(n)&&Number.isInteger(n.month)&&n.month>=1&&n.month<=12&&Number.isInteger(n.yearBE))||!gu(t.fields)||!gu(t.lists)||!gu(t.photos))throw new pu(`invalid-file`,`ไฟล์ข้อมูลไม่สมบูรณ์`);if(!Object.values(t.photos).every(e=>Array.isArray(e)&&e.every(e=>typeof e==`string`&&e.startsWith(`data:image/`))))throw new pu(`invalid-file`,`ไฟล์ข้อมูลมีภาพที่ไม่ถูกต้อง`);return t}function vu(e,t){return{...JSON.parse(JSON.stringify(e)),period:{...t},photos:{}}}function yu(){let e=new Date;return{month:e.getMonth()+1,yearBE:e.getFullYear()+543}}var bu=e=>new Promise((t,n)=>{let r=new FileReader;r.onload=()=>t(String(r.result)),r.onerror=()=>n(r.error),r.readAsText(e)});function xu(e,t,n){let r=n??mu(yu()),i=!1,a=t[0]?.id??``;e.innerHTML=`
+`);return this.appendRelationships(n.root(),t),{fileName:e,xmlString:n.toString({prettyPrint:!0})}})}createNumbering(e,t){return this.lastNumberingId+=1,this.numberingObjects.push({numberingId:this.lastNumberingId,type:e,properties:t}),this.lastNumberingId}createFont(e){let t=Ll(e,this.font);return this.fontTableObjects.push(t),t.fontName}createMediaFile(e){let t=e.match(/^data:([A-Za-z-+\/]+);base64,(.+)$/);if(t.length!==3)throw Error(`Invalid base64 string`);let n=t[2],r=t[1].match(/\/(.*?)$/)[1]===`octet-stream`?`png`:t[1].match(/\/(.*?)$/)[1],i=`image-${Rl()}.${r}`;return this.lastMediaId+=1,{id:this.lastMediaId,fileContent:n,fileNameWithExtension:i}}createDocumentRelationships(e=`document`,t,n,r=`External`){let i=this.relationships.find(t=>t.fileName===e),a=1;i?(a=i.lastRelsId+1,i.lastRelsId=a):(i={fileName:e,lastRelsId:a,rels:[]},this.relationships.push(i));let o;switch(t){case na:o=$.hyperlinks;break;case ra:o=$.images;break;case $i:o=$.headers;break;case ea:o=$.footers;break;case ta:o=$.themes}return i.rels.push({relationshipId:a,type:o,target:n,targetMode:r}),a}async generateHeaderXML(e){let{id:t,xml:n}=await this.generateSectionXML(e,`header`);return{headerId:t,headerXML:n}}async generateFooterXML(e){let{id:t,xml:n}=await this.generateSectionXML(e,`footer`);return{footerId:t,footerXML:n}}},Wl=(0,xi.default)({VNode:yi.default,VText:bi.default}),Gl=(e,t)=>({...e,...t}),Kl=e=>{let t;if(ps.test(e)){let n=e.match(ps);t=bs(Number(n[1]))}else t=e||null;return t},ql=(e,t)=>{let n={};if(typeof e==`object`&&e){let r=n;Object.keys(e).forEach(t=>{let n=e[t];if(ds.test(n)){let e=n.match(ds);r[t]=ws(Number(e[1]))}else if(ms.test(n)){let e=n.match(ms);r[t]=ks(Number(e[1]))}else if(hs.test(n)){let e=n.match(hs);r[t]=Ds(Number(e[1]))}else(e[t]||e[t]===0)&&(r[t]=e[t])}),n={...t,...r}}else n=null;return n},Jl=e=>{let t={...e};return Object.keys(e).forEach(n=>{switch(n){case`pageSize`:case`margins`:t[n]=ql(e[n],Yi[n]);break;case`fontSize`:case`complexScriptFontSize`:t[n]=Kl(e[n])}}),t};async function Yl(e,t,n,r,i){let a=Gl(Yi,Jl(n));a.header&&!r&&(r=Xi),a.footer&&!i&&(i=Xi),a.decodeUnicode&&(r=Bi(r),t=Bi(t),i=Bi(i));let o=new Ul({zip:e,htmlString:t,...a});if(o.documentXML=await Pl(o),e.folder(Zi).file(`.rels`,(0,Q.create)({encoding:`UTF-8`,standalone:!0},fa).toString({prettyPrint:!0}),{createFolders:!1}),e.folder(`docProps`).file(`core.xml`,o.generateCoreXML(),{createFolders:!1}),o.header&&r){let t=Wl(r);o.relationshipFilename=`header1`;let{headerId:n,headerXML:i}=await o.generateHeaderXML(t);o.relationshipFilename=Qi;let a=`${$i}${n}.xml`,s=o.createDocumentRelationships(o.relationshipFilename,$i,a,ia);e.folder(aa).file(a,i.toString({prettyPrint:!0}),{createFolders:!1}),o.headerObjects.push({headerId:n,relationshipId:s,type:o.headerType})}if(o.footer&&i){let t=Wl(i);o.relationshipFilename=`footer1`;let{footerId:n,footerXML:r}=await o.generateFooterXML(t);o.relationshipFilename=Qi;let a=`${ea}${n}.xml`,s=o.createDocumentRelationships(o.relationshipFilename,ea,a,ia);e.folder(aa).file(a,r.toString({prettyPrint:!0}),{createFolders:!1}),o.footerObjects.push({footerId:n,relationshipId:s,type:o.footerType})}let s=`theme1.xml`;o.createDocumentRelationships(o.relationshipFilename,ta,`${oa}/${s}`,ia),e.folder(aa).folder(oa).file(s,o.generateThemeXML(),{createFolders:!1}),e.folder(aa).file(`document.xml`,o.generateDocumentXML(),{createFolders:!1}).file(`fontTable.xml`,o.generateFontTableXML(),{createFolders:!1}).file(`styles.xml`,o.generateStylesXML(),{createFolders:!1}).file(`numbering.xml`,o.generateNumberingXML(),{createFolders:!1}).file(`settings.xml`,o.generateSettingsXML(),{createFolders:!1}).file(`webSettings.xml`,o.generateWebSettingsXML(),{createFolders:!1});let c=o.generateRelsXML();return c&&Array.isArray(c)&&c.forEach(({fileName:t,xmlString:n})=>{e.folder(aa).folder(Zi).file(`${t}.xml.rels`,n,{createFolders:!1})}),e.file(`[Content_Types].xml`,o.generateContentTypesXML(),{createFolders:!1}),e}var Xl=new Set(`a.abbr.b.bdi.bdo.cite.code.data.del.dfn.em.font.i.img.ins.kbd.mark.q.s.samp.small.span.strike.strong.sub.sup.time.u.var`.split(`.`)),Zl=(e,t)=>/^<\/?([a-zA-Z][\w-]*)/.exec(e.slice(t,t+64))?.[1]?.toLowerCase(),Ql=e=>{try{if(typeof e==`string`||e instanceof String)return String(e).replace(/\n/g,` `).replace(/\r/g,` `).replace(/\r\n/g,` `).replace(/[\t]+\</g,`<`).replace(/\>[\t ]+\</g,(e,t,n)=>{let r=Zl(n,n.lastIndexOf(`<`,t)),i=Zl(n,t+e.length-1);return r&&i&&Xl.has(r)&&Xl.has(i)?`> <`:`><`}).replace(/\>[\t ]+$/g,`>`).split(/(<pre[\s>][\s\S]*?<\/pre>)/i).map((e,t)=>t%2?e:e.replace(/[\t ]{2,}/g,` `)).join(``);throw Error(`invalid html string`)}catch{return null}};async function $l(e,t,n={},r){if(typeof e!=`string`&&!(e instanceof String))throw TypeError(`HTMLtoDOCX: htmlString must be a string`);let i=new vi.default,a=e,o=t,s=r;e&&(a=Ql(a)),t&&(o=Ql(o)),r&&(s=Ql(s)),await Yl(i,a,n,o,s);let c=await i.generateAsync({type:`arraybuffer`});if(Object.prototype.hasOwnProperty.call(globalThis,`Buffer`))return Buffer.from(new Uint8Array(c));if(Object.prototype.hasOwnProperty.call(globalThis,`Blob`))return new Blob([c],{type:`application/vnd.openxmlformats-officedocument.wordprocessingml.document`});throw Error(`Add blob support using a polyfill eg https://github.com/bjornstar/blob-polyfill`)}var eu=15,tu={portrait:{width:11906,height:16838}},nu=e=>e.replace(/&/g,`&amp;`).replace(/</g,`&lt;`).replace(/>/g,`&gt;`),ru=new Set([`TABLE`,`THEAD`,`TBODY`,`TFOOT`,`TR`,`SECTION`,`DIV`,`MAIN`]),iu=[`colspan`,`rowspan`],au=`.no-print, template, button, script`;function ou(e){let t=getComputedStyle(e),n=[];[`center`,`right`,`justify`].includes(t.textAlign)&&n.push(`text-align:${t.textAlign}`),Number(t.fontWeight)>=600&&n.push(`font-weight:bold`);let r=parseFloat(t.marginLeft);return r>0&&![`TD`,`TH`,`TABLE`].includes(e.tagName)&&n.push(`margin-left:${Math.round(r)}px`),[`TD`,`TH`].includes(e.tagName)&&parseFloat(t.borderTopWidth)>0&&n.push(`border:1px solid #000`),n.length?` style="${n.join(`;`)}"`:``}function su(e){return[...e.querySelectorAll(`img`)].map(e=>{let t=Math.min(e.naturalWidth||400,400),n=Math.round(t*((e.naturalHeight||300)/(e.naturalWidth||400)));return`<p style="text-align:center"><img src="${e.src}" width="${t}" height="${n}"></p>`}).join(``)}function cu(e,t){if(e.nodeType===Node.TEXT_NODE){let n=e.parentElement;if(n&&getComputedStyle(n).whiteSpace.startsWith(`pre`)){t.push(nu(e.textContent??``).replace(/\n/g,`<br>`));return}let r=(e.textContent??``).replace(/\s+/g,` `);if(r===` `&&n&&ru.has(n.tagName))return;r.startsWith(` `)&&e.previousSibling&&(r=`\u00A0${r.slice(1)}`),r.endsWith(` `)&&e.nextSibling&&(r=`${r.slice(0,-1)}\u00A0`),t.push(nu(r));return}if(!(e instanceof HTMLElement)||e.matches(au))return;if(e.dataset.photo!==void 0){t.push(su(e));return}if(e.classList.contains(`photo-group`)&&!e.querySelector(`img`)&&[...e.querySelectorAll(`[data-field],[data-col]`)].every(e=>!e.textContent?.trim()))return;if(e.dataset.placeholder!==void 0&&!e.textContent){t.push(nu(e.dataset.placeholder));return}let n=iu.filter(t=>e.hasAttribute(t)).map(t=>` ${t}="${e.getAttribute(t)}"`).join(``),r=e.tagName===`TFOOT`?`tbody`:e.tagName.toLowerCase();r===`br`?t.push(`<br>`):(e.classList.contains(`page`)&&e.previousElementSibling?.classList.contains(`page`)&&t.push(`<div class="page-break" style="page-break-after: always;"></div>`),t.push(`<${r}${n}${ou(e)}>`),e.childNodes.forEach(e=>cu(e,t)),t.push(`</${r}>`))}function lu(e){let t=[];return e.childNodes.forEach(e=>cu(e,t)),t.join(``)}async function uu(e,t){let n=getComputedStyle(t),r=e=>Math.round(parseFloat(e)*eu),i=getComputedStyle(t).fontFamily.split(`,`)[0].replace(/['"]/g,``).trim();return await $l(lu(t),null,{orientation:e.orientation,pageSize:tu.portrait,margins:{top:r(n.paddingTop),right:r(n.paddingRight),bottom:r(n.paddingBottom),left:r(n.paddingLeft),header:709,footer:709,gutter:0},font:i,fontSize:32,complexScriptFontSize:32,lang:`th-TH`,title:e.title})}function du(e,t,n){let r=Math.max(e,t);if(r<=n)return{w:e,h:t};let i=n/r;return{w:Math.round(e*i),h:Math.round(t*i)}}async function fu(e,t=1600){let n=await createImageBitmap(e),{w:r,h:i}=du(n.width,n.height,t),a=document.createElement(`canvas`);a.width=r,a.height=i;let o=a.getContext(`2d`);if(!o)throw Error(`canvas not available`);return o.drawImage(n,0,0,r,i),n.close(),a.toDataURL(`image/jpeg`,.85)}var pu=class extends Error{code;constructor(e,t){super(t),this.code=e,this.name=`StoreError`}};function mu(e){return{version:1,period:{...e},fields:{},lists:{},photos:{}}}function hu(e){return JSON.stringify(e)}var gu=e=>typeof e==`object`&&!!e&&!Array.isArray(e);function _u(e){let t;try{t=JSON.parse(e)}catch{throw new pu(`invalid-file`,`ไฟล์นี้ไม่ใช่ไฟล์ข้อมูลของแอป`)}if(!gu(t))throw new pu(`invalid-file`,`ไฟล์นี้ไม่ใช่ไฟล์ข้อมูลของแอป`);if(t.version!==1)throw typeof t.version==`number`?new pu(`unsupported-version`,`ไฟล์นี้สร้างจากแอปเวอร์ชันอื่น เปิดไม่ได้`):new pu(`invalid-file`,`ไฟล์นี้ไม่ใช่ไฟล์ข้อมูลของแอป`);let n=t.period;if(!(gu(n)&&Number.isInteger(n.month)&&n.month>=1&&n.month<=12&&Number.isInteger(n.yearBE))||!gu(t.fields)||!gu(t.lists)||!gu(t.photos))throw new pu(`invalid-file`,`ไฟล์ข้อมูลไม่สมบูรณ์`);if(!Object.values(t.photos).every(e=>Array.isArray(e)&&e.every(e=>typeof e==`string`&&e.startsWith(`data:image/`))))throw new pu(`invalid-file`,`ไฟล์ข้อมูลมีภาพที่ไม่ถูกต้อง`);return t}function vu(e,t){return{...JSON.parse(JSON.stringify(e)),period:{...t},photos:{}}}function yu(){let e=new Date;return{month:e.getMonth()+1,yearBE:e.getFullYear()+543}}var bu=`village-docs-draft`,xu=500;function Su(){try{let e=localStorage.getItem(bu);return e?_u(e):null}catch{return null}}function Cu(e){try{localStorage.setItem(bu,hu(e))}catch{try{localStorage.setItem(bu,hu({...e,photos:{}}))}catch{}}}var wu=()=>{try{localStorage.removeItem(bu)}catch{}},Tu=e=>new Promise((t,n)=>{let r=new FileReader;r.onload=()=>t(String(r.result)),r.onerror=()=>n(r.error),r.readAsText(e)});function Eu(e,t,n){let r=n??mu(yu()),i=!1,a,o=t[0]?.id??``;e.innerHTML=`
     <header class="toolbar no-print">
       <nav class="tabs">${t.map(e=>`<button type="button" data-tab="${e.id}">${e.title}</button>`).join(``)}</nav>
       <div class="controls">
@@ -625,97 +625,97 @@ Input: `+this.err.str)}[Symbol.iterator](){return this._index=0,{next:function()
       <section class="panel" data-panel="${e.id}" hidden>
         <div class="form" data-form="${e.id}" data-digits="${e.digits}" data-orientation="${e.orientation}">${e.render()}</div>
       </section>`).join(``)}
-    </main>`;let o=e.querySelector(`[role="alert"]`),s=e.querySelector(`[data-control="month"]`),c=e.querySelector(`[data-control="year"]`),l=e.querySelector(`[data-control="open-file"]`),d=e.querySelector(`[data-control="photo-file"]`),f=e.querySelector(`[data-action="export"]`),p=null,m=e=>{o.textContent=e},h=()=>r=w(e,r),g=()=>{i=!0},v=n=>{e.querySelectorAll(`[data-panel]`).forEach(e=>{e.hidden=e.dataset.panel!==n}),e.querySelectorAll(`[data-tab]`).forEach(e=>e.setAttribute(`aria-selected`,String(e.dataset.tab===n)));let r=t.find(e=>e.id===n)?.export;f.textContent=r===`excel`?`บันทึกเป็น Excel`:`บันทึกเป็น Word`},y=t=>{r=t,e.querySelectorAll(`[data-form]`).forEach(e=>j(e,r)),s.value=String(r.period.month),c.value=String(r.period.yearBE)},b=()=>e.querySelector(`[data-panel]:not([hidden])`)?.dataset.panel??a,x=()=>`${r.period.yearBE}-${String(r.period.month).padStart(2,`0`)}`,S=async()=>{let n=t.find(e=>e.id===b()),r=e.querySelector(`[data-form="${n?.id}"]`);if(n&&r)try{L(n.export===`excel`?await q(h()):await uu(n,r),`${n.id}-${x()}.${n.export===`excel`?`xlsx`:`docx`}`)}catch{m(`สร้างไฟล์ไม่ได้`)}},C=async(e,t)=>{let n=e.dataset.photo;try{let i=await Promise.all(t.filter(e=>e.type.startsWith(`image/`)).map(e=>fu(e)));r.photos[n]=[...r.photos[n]??[],...i],A(e,r.photos[n]),g()}catch{m(`เปิดภาพนี้ไม่ได้`)}};e.addEventListener(`click`,t=>{let n=t.target,a=n.closest(`[data-tab]`);if(a)return v(a.dataset.tab);let o=n.closest(`[data-action]`);if(o)switch(m(``),o.dataset.action){case`add-row`:N(e,o.dataset.listId),g();break;case`remove-row`:{let t=o.closest(`[data-row]`);t&&P(e,t,r.photos),g();break}case`add-photo`:p=o.closest(`[data-photo]`),d.click();break;case`remove-photo`:{let e=o.closest(`[data-photo]`),t=r.photos[e.dataset.photo]??[];t.splice(Number(o.dataset.index),1),A(e,t),g();break}case`open`:if(i){m(`มีการแก้ที่ยังไม่ได้บันทึก กด "บันทึกไฟล์" ก่อนเปิดไฟล์อื่น`);break}l.click();break;case`export`:S();break;case`print`:window.print();break;case`save`:L(new Blob([hu(h())],{type:`application/json`}),`village-docs-${x()}.json`),i=!1;break;case`next-month`:if(i){m(`มีการแก้ที่ยังไม่ได้บันทึก กด "บันทึกไฟล์" ก่อนไปเดือนถัดไป`);break}y(vu(h(),_(r.period)))}}),e.addEventListener(`input`,t=>{let n=t.target.closest(`[data-field],[data-col]`);n&&(F(e,n),O(e),g(),h())}),e.addEventListener(`focusout`,e=>{let t=e.target.closest(`[data-day]`);if(!t)return;let n=M(t,r.period);n&&m(n),h()}),e.addEventListener(`keydown`,e=>{let t=e.target.closest(`[data-field],[data-col]`);t&&e.key===`Enter`&&t.dataset.multiline===void 0&&e.preventDefault()}),e.addEventListener(`paste`,e=>{e.target.closest(`[data-field],[data-col]`)&&I(e)}),e.addEventListener(`dragover`,e=>{e.target.closest(`[data-photo]`)&&e.preventDefault()}),e.addEventListener(`drop`,e=>{let t=e.target.closest(`[data-photo]`);t&&(e.preventDefault(),C(t,[...e.dataTransfer?.files??[]]))}),d.addEventListener(`change`,()=>{p&&C(p,[...d.files??[]]),d.value=``}),l.addEventListener(`change`,async()=>{let e=l.files?.[0];if(e){try{y(_u(await bu(e))),i=!1,m(``)}catch(e){m(e instanceof pu?e.message:`เปิดไฟล์นี้ไม่ได้`)}l.value=``}});let T=()=>{let t=Number(s.value),n=Number(c.value);!Number.isInteger(n)||n<2500||(r={...h(),period:{month:t,yearBE:n}},k(e,r.period),g())};s.addEventListener(`change`,T),c.addEventListener(`change`,T);let E=e=>{i&&(e.preventDefault(),e.returnValue=``)};return window.addEventListener(`beforeunload`,E),y(r),v(a),{getData:h,dispose:()=>window.removeEventListener(`beforeunload`,E)}}var Su=(e,t=``,n=``)=>`<span data-field="${e}" ${n}>${t}</span>`,Cu=`&nbsp;`,wu=e=>`
+    </main>`;let s=e.querySelector(`[role="alert"]`),c=e.querySelector(`[data-control="month"]`),l=e.querySelector(`[data-control="year"]`),d=e.querySelector(`[data-control="open-file"]`),f=e.querySelector(`[data-control="photo-file"]`),p=e.querySelector(`[data-action="export"]`),m=null,h=e=>{s.textContent=e},g=()=>r=w(e,r),v=()=>{i=!0,clearTimeout(a),a=setTimeout(()=>Cu(g()),xu)},y=()=>{i=!1,clearTimeout(a),wu()},b=n=>{e.querySelectorAll(`[data-panel]`).forEach(e=>{e.hidden=e.dataset.panel!==n}),e.querySelectorAll(`[data-tab]`).forEach(e=>e.setAttribute(`aria-selected`,String(e.dataset.tab===n)));let r=t.find(e=>e.id===n)?.export;p.textContent=r===`excel`?`บันทึกเป็น Excel`:`บันทึกเป็น Word`},x=t=>{r=t,e.querySelectorAll(`[data-form]`).forEach(e=>j(e,r)),c.value=String(r.period.month),l.value=String(r.period.yearBE)},S=()=>e.querySelector(`[data-panel]:not([hidden])`)?.dataset.panel??o,C=()=>`${r.period.yearBE}-${String(r.period.month).padStart(2,`0`)}`,T=async()=>{let n=t.find(e=>e.id===S()),r=e.querySelector(`[data-form="${n?.id}"]`);if(n&&r)try{L(n.export===`excel`?await q(g()):await uu(n,r),`${n.id}-${C()}.${n.export===`excel`?`xlsx`:`docx`}`)}catch{h(`สร้างไฟล์ไม่ได้`)}},E=async(e,t)=>{let n=e.dataset.photo;try{let i=await Promise.all(t.filter(e=>e.type.startsWith(`image/`)).map(e=>fu(e)));r.photos[n]=[...r.photos[n]??[],...i],A(e,r.photos[n]),v()}catch{h(`เปิดภาพนี้ไม่ได้`)}};e.addEventListener(`click`,t=>{let n=t.target,a=n.closest(`[data-tab]`);if(a)return b(a.dataset.tab);let o=n.closest(`[data-action]`);if(o)switch(h(``),o.dataset.action){case`add-row`:N(e,o.dataset.listId),v();break;case`remove-row`:{let t=o.closest(`[data-row]`);t&&P(e,t,r.photos),v();break}case`add-photo`:m=o.closest(`[data-photo]`),f.click();break;case`remove-photo`:{let e=o.closest(`[data-photo]`),t=r.photos[e.dataset.photo]??[];t.splice(Number(o.dataset.index),1),A(e,t),v();break}case`open`:if(i){h(`มีการแก้ที่ยังไม่ได้บันทึก กด "บันทึกไฟล์" ก่อนเปิดไฟล์อื่น`);break}d.click();break;case`export`:T();break;case`print`:window.print();break;case`save`:L(new Blob([hu(g())],{type:`application/json`}),`village-docs-${C()}.json`),y();break;case`next-month`:if(i){h(`มีการแก้ที่ยังไม่ได้บันทึก กด "บันทึกไฟล์" ก่อนไปเดือนถัดไป`);break}x(vu(g(),_(r.period)))}}),e.addEventListener(`input`,t=>{let n=t.target.closest(`[data-field],[data-col]`);n&&(F(e,n),O(e),v(),g())}),e.addEventListener(`focusout`,e=>{let t=e.target.closest(`[data-day]`);if(!t)return;let n=M(t,r.period);n&&h(n),g()}),e.addEventListener(`keydown`,e=>{let t=e.target.closest(`[data-field],[data-col]`);t&&e.key===`Enter`&&t.dataset.multiline===void 0&&e.preventDefault()}),e.addEventListener(`paste`,e=>{e.target.closest(`[data-field],[data-col]`)&&I(e)}),e.addEventListener(`dragover`,e=>{e.target.closest(`[data-photo]`)&&e.preventDefault()}),e.addEventListener(`drop`,e=>{let t=e.target.closest(`[data-photo]`);t&&(e.preventDefault(),E(t,[...e.dataTransfer?.files??[]]))}),f.addEventListener(`change`,()=>{m&&E(m,[...f.files??[]]),f.value=``}),d.addEventListener(`change`,async()=>{let e=d.files?.[0];if(e){try{x(_u(await Tu(e))),y(),h(``)}catch(e){h(e instanceof pu?e.message:`เปิดไฟล์นี้ไม่ได้`)}d.value=``}});let D=()=>{let t=Number(c.value),n=Number(l.value);!Number.isInteger(n)||n<2500||(r={...g(),period:{month:t,yearBE:n}},k(e,r.period),v())};c.addEventListener(`change`,D),l.addEventListener(`change`,D);let R=e=>{i&&(Cu(g()),e.preventDefault(),e.returnValue=``)};window.addEventListener(`beforeunload`,R);let z=n?null:Su();return x(z??r),b(o),z&&(i=!0,h(`กู้คืนงานที่ยังไม่ได้บันทึกจากครั้งก่อนแล้ว กด "บันทึกไฟล์" เพื่อเก็บไว้`)),{getData:g,dispose:()=>{clearTimeout(a),window.removeEventListener(`beforeunload`,R)}}}var Du=(e,t=``,n=``)=>`<span data-field="${e}" ${n}>${t}</span>`,Ou=`&nbsp;`,ku=e=>`
   <p class="center bold">${e}</p>
   <p class="center bold">หมู่ที่ 8 ตำบลควนโดน อำเภอควนโดน จังหวัดสตูล</p>
   <p class="center bold">ประจำเดือน <span data-period="month"></span> พ.ศ. <span data-period="year"></span></p>
-  <p class="center bold">วันที่${Cu}${Cu}${Su(`meeting.day`,``,`data-day`)}${Cu}${Cu}เดือน <span data-period="month"></span>
-     พ.ศ. <span data-period="year"></span>${Cu}${Cu}เวลา ${Su(`meeting.time`)} น.</p>
-  <p class="center bold">ณ ${Su(`meeting.place`,`อาคารอเนกประสงค์`)} บ้านปลักใหญ่ใจดี</p>`,Tu=(e,t)=>`
+  <p class="center bold">วันที่${Ou}${Ou}${Du(`meeting.day`,``,`data-day`)}${Ou}${Ou}เดือน <span data-period="month"></span>
+     พ.ศ. <span data-period="year"></span>${Ou}${Ou}เวลา ${Du(`meeting.time`)} น.</p>
+  <p class="center bold">ณ ${Du(`meeting.place`,`อาคารอเนกประสงค์`)} บ้านปลักใหญ่ใจดี</p>`,Au=(e,t)=>`
   <div data-row class="m-item${t?` res`:``}">
     <div class="ind"><span data-row-number data-prefix="${e}"></span>
       <span data-col="item" data-multiline></span>
       <button type="button" class="no-print" data-action="remove-row">✕</button></div>
     ${t?`<div class="row2"><span>มติที่ประชุม</span><span data-col="resolution">รับทราบ</span></div>`:``}
-  </div>`,Eu=(e,t,n)=>`
-  <div data-list="${e}">${Tu(t,n)}
-    <template data-row-template>${Tu(t,n)}</template>
+  </div>`,ju=(e,t,n)=>`
+  <div data-list="${e}">${Au(t,n)}
+    <template data-row-template>${Au(t,n)}</template>
   </div>
-  <button type="button" class="no-print" data-action="add-row" data-list-id="${e}">+ เพิ่มข้อ</button>`,Du=`
+  <button type="button" class="no-print" data-action="add-row" data-list-id="${e}">+ เพิ่มข้อ</button>`,Mu=`
   <tr data-row>
     <td class="num"><span data-row-number data-suffix="." data-suffix-max="9"></span></td>
     <td><span data-col="name"></span></td>
     <td class="center"><span data-col="role"></span></td>
     <td><button type="button" class="no-print" data-action="remove-row">✕</button></td>
-  </tr>`,Ou={id:`meeting`,title:`ประชุมกรรมการหมู่บ้าน`,orientation:`portrait`,digits:`thai`,export:`word`,render:()=>`
+  </tr>`,Nu={id:`meeting`,title:`ประชุมกรรมการหมู่บ้าน`,orientation:`portrait`,digits:`thai`,export:`word`,render:()=>`
   <section class="page">
-    ${wu(`รายงานการประชุมคณะกรรมการหมู่บ้าน`)}
+    ${ku(`รายงานการประชุมคณะกรรมการหมู่บ้าน`)}
     <p class="center">**********************************************</p>
-    <p class="open">เมื่อที่ประชุมพร้อม ${Su(`meeting.chair`)} ประธานคณะกรรมการหมู่บ้าน ได้กล่าวต้อนรับและเปิดการประชุมตามระเบียบวาระดังนี้</p>
+    <p class="open">เมื่อที่ประชุมพร้อม ${Du(`meeting.chair`)} ประธานคณะกรรมการหมู่บ้าน ได้กล่าวต้อนรับและเปิดการประชุมตามระเบียบวาระดังนี้</p>
     <div class="row2 head gap"><span>ระเบียบวาระที่ ๑</span><span>เรื่องประธานแจ้งที่ประชุมทราบ</span></div>
     <div class="ind">๑.๑ แจ้งข่าวสารจากส่วนราชการให้ที่ประชุมได้รับทราบ</div>
-    <div class="row2 head gap"><span>ระเบียบวาระที่ ๒</span><span>รับรองรายงานการประชุมครั้งที่ ${Su(`meeting.prevNo`)} เมื่อวันที่ ${Su(`meeting.prevDate`)}</span></div>
-    <div class="row2"><span>มติที่ประชุม</span><span>${Su(`meeting.prevResolution`,`รับรอง`)}</span></div>
+    <div class="row2 head gap"><span>ระเบียบวาระที่ ๒</span><span>รับรองรายงานการประชุมครั้งที่ ${Du(`meeting.prevNo`)} เมื่อวันที่ ${Du(`meeting.prevDate`)}</span></div>
+    <div class="row2"><span>มติที่ประชุม</span><span>${Du(`meeting.prevResolution`,`รับรอง`)}</span></div>
     <div class="row2 head gap"><span>ระเบียบวาระที่ ๓</span><span>เรื่องเพื่อทราบและพิจารณา</span></div>
-    ${Eu(`meeting.agenda3`,`3.`,!0)}
+    ${ju(`meeting.agenda3`,`3.`,!0)}
     <div class="row2 head gap4"><span>ระเบียบวาระที่ ๔</span><span>เรื่องอื่น ๆ</span></div>
-    ${Eu(`meeting.agenda4`,`4.`,!1)}
-    <div class="row2"><span>ประธาน</span><span>กล่าวปิดการประชุมเวลา ${Su(`meeting.endTime`)} น.</span></div>
+    ${ju(`meeting.agenda4`,`4.`,!1)}
+    <div class="row2"><span>ประธาน</span><span>กล่าวปิดการประชุมเวลา ${Du(`meeting.endTime`)} น.</span></div>
     <div class="sign2">
-      <div><p class="sl">ลงชื่อ.............................................ผู้จดรายงานการประชุม</p><p class="sn">(${Su(`meeting.recorder`)})</p></div>
-      <div><p class="sl">ลงชื่อ..............................................ผู้ตรวจรายงานการประชุม</p><p class="sn">(${Su(`meeting.chair`)})</p></div>
+      <div><p class="sl">ลงชื่อ.............................................ผู้จดรายงานการประชุม</p><p class="sn">(${Du(`meeting.recorder`)})</p></div>
+      <div><p class="sl">ลงชื่อ..............................................ผู้ตรวจรายงานการประชุม</p><p class="sn">(${Du(`meeting.chair`)})</p></div>
     </div>
   </section>
 
   <section class="page">
-    ${wu(`ภาพการประชุมคณะกรรมการหมู่บ้าน`)}
+    ${ku(`ภาพการประชุมคณะกรรมการหมู่บ้าน`)}
     <div class="photo-slot photo-fixed first" data-photo="meeting.photo1"></div>
     <div class="photo-slot photo-fixed second" data-photo="meeting.photo2"></div>
   </section>
 
   <section class="page">
-    ${wu(`รายชื่อผู้เข้าร่วมประชุมคณะกรรมการหมู่บ้าน`)}
+    ${ku(`รายชื่อผู้เข้าร่วมประชุมคณะกรรมการหมู่บ้าน`)}
     <table class="grid att">
       <colgroup><col style="width:13.5%"><col style="width:41.5%"><col style="width:20%"><col style="width:25%"></colgroup>
       <thead><tr><th>ลำดับที่</th><th>ชื่อ - สกุล</th><th>ตำแหน่ง</th><th>ลายมือชื่อ</th></tr></thead>
-      <tbody data-list="meeting.attendees" data-min-rows="25">${Du}
-        <template data-row-template>${Du}</template>
+      <tbody data-list="meeting.attendees" data-min-rows="25">${Mu}
+        <template data-row-template>${Mu}</template>
       </tbody>
     </table>
     <button type="button" class="no-print" data-action="add-row" data-list-id="meeting.attendees">+ เพิ่มรายชื่อ</button>
-  </section>`},ku=(e,t=``,n=``)=>`<span data-field="${e}" ${n}>${t}</span>`,Au=`&nbsp;`,ju=6,Mu=`
+  </section>`},Pu=(e,t=``,n=``)=>`<span data-field="${e}" ${n}>${t}</span>`,Fu=`&nbsp;`,Iu=6,Lu=`
   <div data-row class="activity">
-    <p class="a-date">วันนี้ (วันที่ <span data-col="day" data-day></span> <span data-period="month"></span> <span data-period="year"></span>${Au}${Au})
+    <p class="a-date">วันนี้ (วันที่ <span data-col="day" data-day></span> <span data-period="month"></span> <span data-period="year"></span>${Fu}${Fu})
        เวลา <span data-col="time"></span> น.
        <button type="button" class="no-print" data-action="remove-row">✕ ลบ</button></p>
     <p>ข้าพเจ้าพร้อมด้วย <span data-col="with" data-multiline></span></p>
     <p><b>ได้ปฏิบัติงานในด้าน</b> <span data-col="topic"></span></p>
     <p><b>ได้มีผลการปฏิบัติงานดังนี้</b> <span data-col="result" data-multiline></span></p>
-  </div>`,Nu=Array.from({length:15},()=>`<p class="dots"></p>`).join(``),Pu=`
+  </div>`,Ru=Array.from({length:15},()=>`<p class="dots"></p>`).join(``),zu=`
   <div data-row class="photo-group">
     <p class="bold cap"><span data-row-number data-suffix="."></span> <span data-col="caption"></span>
       <button type="button" class="no-print" data-action="remove-row">✕ ลบกลุ่มรูป</button></p>
     <div class="photo-slot pair" data-photo-prefix="vh.photo."></div>
-  </div>`,Fu={id:`village-head`,title:`ผลงานผู้ใหญ่บ้าน`,orientation:`portrait`,digits:`arabic`,export:`word`,render:()=>`
+  </div>`,Bu={id:`village-head`,title:`ผลงานผู้ใหญ่บ้าน`,orientation:`portrait`,digits:`arabic`,export:`word`,render:()=>`
   <section class="page vh-first">
     <p class="center bold">บันทึกผลการปฏิบัติงานของกำนัน ผู้ใหญ่บ้าน</p>
     <p class="center bold">หมู่ที่ 8 ตำบลควนโดน อำเภอควนโดน จังหวัดสตูล</p>
-    <p class="center bold">วันที่ ${ku(`vh.day`,``,`data-day`)} เดือน <span data-period="month"></span> พ.ศ. <span data-period="year"></span></p>
+    <p class="center bold">วันที่ ${Pu(`vh.day`,``,`data-day`)} เดือน <span data-period="month"></span> พ.ศ. <span data-period="year"></span></p>
     <table class="grid vh-table">
       <colgroup><col style="width:65.5%"><col style="width:34.5%"></colgroup>
       <thead><tr><th>รายละเอียดกิจกรรม/งานที่ปฏิบัติ</th><th>ความเห็นของผู้บังคับบัญชา<br>หรือหน่วยงานที่เกี่ยวข้อง</th></tr></thead>
       <tbody><tr>
         <td class="vh-left"><div class="vh-cell">
-          <div data-list="vh.activities">${Mu}<template data-row-template>${Mu}</template></div>
+          <div data-list="vh.activities">${Lu}<template data-row-template>${Lu}</template></div>
           <button type="button" class="no-print" data-action="add-row" data-list-id="vh.activities">+ เพิ่มกิจกรรม</button>
           <div class="vh-sign center">
             <p>ลงชื่อ..................................................</p>
-            <p>(${ku(`vh.signer`)})</p>
-            <p>ตำแหน่ง ${ku(`vh.position`,`ผู้ใหญ่บ้าน`)}</p>
+            <p>(${Pu(`vh.signer`)})</p>
+            <p>ตำแหน่ง ${Pu(`vh.position`,`ผู้ใหญ่บ้าน`)}</p>
           </div>
         </div></td>
         <td class="vh-right"><div class="vh-cell">
-          <div>${Nu}</div>
+          <div>${Ru}</div>
           <div class="vh-sign-right">
             <p>ลงชื่อ......................................................</p>
             <p class="paren">(...................................................)</p>
@@ -729,9 +729,9 @@ Input: `+this.err.str)}[Symbol.iterator](){return this._index=0,{next:function()
   <section class="page vh-photos">
     <p class="center bold">ภาพถ่ายกิจกรรม ผลการปฏิบัติงาน ผู้ใหญ่บ้าน</p>
     <p class="center bold">บ้านปลักใหญ่ใจดี หมู่ที่ 8 ต.ควนโดน อ.ควนโดน จ.สตูล</p>
-    <div data-list="vh.groups" data-min-rows="${ju}">${Pu}<template data-row-template>${Pu}</template></div>
+    <div data-list="vh.groups" data-min-rows="${Iu}">${zu}<template data-row-template>${zu}</template></div>
     <button type="button" class="no-print" data-action="add-row" data-list-id="vh.groups">+ เพิ่มกลุ่มรูป</button>
-  </section>`},Iu=e=>`<span data-field="${e}" data-placeholder="-"></span>`,Lu=(e,t,n)=>`${Iu(`${e}.times`)} ครั้ง/เดือน ${t} ${Iu(`${e}.${n}`)} คน`,Ru={id:`awareness`,title:`แบบ 3 สร้างการรับรู้`,orientation:`landscape`,digits:`thai`,export:`word`,render:()=>`
+  </section>`},Vu=e=>`<span data-field="${e}" data-placeholder="-"></span>`,Hu=(e,t,n)=>`${Vu(`${e}.times`)} ครั้ง/เดือน ${t} ${Vu(`${e}.${n}`)} คน`,Uu={id:`awareness`,title:`แบบ 3 สร้างการรับรู้`,orientation:`landscape`,digits:`thai`,export:`word`,render:()=>`
   <section class="page">
     <div class="form-box aw-box">แบบ ๓</div>
     <p class="center aw-title">แบบรายงานผลการสร้างการรับรู้สู่ชุมชน</p>
@@ -739,14 +739,14 @@ Input: `+this.err.str)}[Symbol.iterator](){return this._index=0,{next:function()
     <p class="center aw-title">ประจำเดือน <span data-period="month"></span> พ.ศ.<span data-period="year"></span></p>
     <table class="grid aw-table">
       <colgroup><col style="width:30.2%"><col style="width:34.5%"><col style="width:35.3%"></colgroup>
-      <tr><td colspan="2">หอกระจายข่าวหมู่บ้าน</td><td class="aw-val">${Lu(`aw.hall`,`ผู้รับฟัง`,`listeners`)}</td></tr>
-      <tr><td colspan="2">การประชุมประชาคมหมู่บ้าน</td><td class="aw-val">${Lu(`aw.assembly`,`ผู้เข้าร่วม`,`people`)}</td></tr>
+      <tr><td colspan="2">หอกระจายข่าวหมู่บ้าน</td><td class="aw-val">${Hu(`aw.hall`,`ผู้รับฟัง`,`listeners`)}</td></tr>
+      <tr><td colspan="2">การประชุมประชาคมหมู่บ้าน</td><td class="aw-val">${Hu(`aw.assembly`,`ผู้เข้าร่วม`,`people`)}</td></tr>
       <tr><td colspan="2">การเผยแพร่ของคณะกรรมการหมู่บ้าน (ผู้นำกลุ่มบ้าน/กลุ่มกิจกรรมต่าง ๆ)</td>
-          <td class="aw-val">${Lu(`aw.committee`,`ผู้เข้าร่วม`,`people`)}</td></tr>
-      <tr><td rowspan="4">สื่อโซเชียลต่าง ๆ</td><td>เว็บไซต์</td><td>จำนวนผู้เข้าชม ${Iu(`aw.web.visitors`)} คน</td></tr>
-      <tr><td>เฟสบุ๊ก (Facebook)</td><td>จำนวนผู้ติดตาม ${Iu(`aw.fb.followers`)} คน</td></tr>
-      <tr><td>ไลน์ (Line)</td><td>จำนวนกลุ่ม ${Iu(`aw.line.groups`)} กลุ่ม จำนวนผู้เข้าร่วมกลุ่ม ${Iu(`aw.line.members`)} คน</td></tr>
-      <tr><td>อื่น ๆ</td><td>จำนวนผู้ติดตาม ${Iu(`aw.other.followers`)} คน</td></tr>
+          <td class="aw-val">${Hu(`aw.committee`,`ผู้เข้าร่วม`,`people`)}</td></tr>
+      <tr><td rowspan="4">สื่อโซเชียลต่าง ๆ</td><td>เว็บไซต์</td><td>จำนวนผู้เข้าชม ${Vu(`aw.web.visitors`)} คน</td></tr>
+      <tr><td>เฟสบุ๊ก (Facebook)</td><td>จำนวนผู้ติดตาม ${Vu(`aw.fb.followers`)} คน</td></tr>
+      <tr><td>ไลน์ (Line)</td><td>จำนวนกลุ่ม ${Vu(`aw.line.groups`)} กลุ่ม จำนวนผู้เข้าร่วมกลุ่ม ${Vu(`aw.line.members`)} คน</td></tr>
+      <tr><td>อื่น ๆ</td><td>จำนวนผู้ติดตาม ${Vu(`aw.other.followers`)} คน</td></tr>
     </table>
   </section>
 
@@ -756,14 +756,14 @@ Input: `+this.err.str)}[Symbol.iterator](){return this._index=0,{next:function()
       <div><p>๑.การรายงานให้รายงานภายในวันพุธของสัปดาห์สุดท้ายของทุกเดือน โดยการรายงานครั้งแรกให้รายงานภายในวันที่ ๒๕ กันยายน ๒๕๖๒</p>
       <p>๒.ระบบรายงานอิเล็กทรอนิกส์ อยู่ระหว่างการวางระบบ ขอให้เจ้าหน้าที่ผู้รับผิดชอบเตรียมเก็บข้อมูลไว้เพื่อการบันทึกด้วย</p></div>
     </div>
-  </section>`},zu=(e,t=``)=>`<span data-field="${e}" ${t}></span>`,Bu=`&nbsp;`,Vu=`
+  </section>`},Wu=(e,t=``)=>`<span data-field="${e}" ${t}></span>`,Gu=`&nbsp;`,Ku=`
   <tr data-row>
     <td class="num"><span data-row-number></span></td>
     <td class="center"><span data-col="day" data-day></span> <span data-period="month"></span> <span data-period="year"></span></td>
     <td><span data-col="name" data-multiline></span></td>
     <td class="center"><span data-col="people"></span> คน
       <button type="button" class="no-print" data-action="remove-row">✕</button></td>
-  </tr>`,Hu=()=>`วันที่ ${zu(`ac.reportDay`,`data-day`)} เดือน <span data-period="month"></span> พ.ศ. <span data-period="year"></span>`,Uu=[Ou,Fu,Ru,{id:`aspor-chor`,title:`อสปช.1`,orientation:`portrait`,digits:`arabic`,export:`word`,render:()=>`
+  </tr>`,qu=()=>`วันที่ ${Wu(`ac.reportDay`,`data-day`)} เดือน <span data-period="month"></span> พ.ศ. <span data-period="year"></span>`,Ju=[Nu,Bu,Uu,{id:`aspor-chor`,title:`อสปช.1`,orientation:`portrait`,digits:`arabic`,export:`word`,render:()=>`
   <section class="page ac">
     <div class="form-box ac-box">อสปช.๑ สำหรับหมู่บ้าน</div>
     <p class="center bold ac-title">แบบรายงานผลการจัดกิจกรรมส่งเสริมวิถีชีวิตแบบประชาธิปไตยอันมีพระมหากษัตริย์ทรงเป็นประมุข</p>
@@ -776,7 +776,7 @@ Input: `+this.err.str)}[Symbol.iterator](){return this._index=0,{next:function()
     <table class="grid ac-table">
       <colgroup><col style="width:8.7%"><col style="width:24.4%"><col style="width:50.6%"><col style="width:16.3%"></colgroup>
       <thead><tr><th>ลำดับที่</th><th>วัน เดือน ปี</th><th>ชื่อกิจกรรม/โครงการ</th><th>จำนวนผู้ร่วม<br>กิจกรรม (คน)</th></tr></thead>
-      <tbody data-list="ac.activities">${Vu}<template data-row-template>${Vu}</template></tbody>
+      <tbody data-list="ac.activities">${Ku}<template data-row-template>${Ku}</template></tbody>
       <tfoot><tr><td colspan="3" class="right bold">รวมจำนวนผู้เข้าร่วมกิจกรรม</td>
         <td class="center bold"><span data-sum="ac.activities:people"></span> คน</td></tr></tfoot>
     </table>
@@ -785,18 +785,18 @@ Input: `+this.err.str)}[Symbol.iterator](){return this._index=0,{next:function()
     <div class="two-boxes">
       <div class="box center">
         <p class="sign-gap"><span>ลงชื่อ</span><span>ผู้รายงาน</span></p>
-        <p>(${zu(`ac.reporter`)})</p>
+        <p>(${Wu(`ac.reporter`)})</p>
         <p>ประธานกรรมการบริหาร อสปช.บ้านปลักใหญ่ใจดี</p>
         <p>หมู่ที่ 8 ตำบลควนโดน</p>
-        <p>${Hu()}</p>
+        <p>${qu()}</p>
       </div>
       <div class="box">
-        <p>เรียน${Bu}${Bu}${Bu}${Bu}${Bu}นายอำเภอควนโดน</p>
+        <p>เรียน${Gu}${Gu}${Gu}${Gu}${Gu}นายอำเภอควนโดน</p>
         <p class="justify">เพื่อโปรดทราบและพิจารณาดำเนินการในส่วนที่เกี่ยวข้องต่อไป</p>
         <p class="first-indent">ลงชื่อ</p>
-        <p class="center">(${zu(`ac.headman`)})</p>
+        <p class="center">(${Wu(`ac.headman`)})</p>
         <p>ผู้ใหญ่บ้าน บ้านปลักใหญ่ใจดี หมู่ที่ 8 ตำบลควนโดน</p>
-        <p class="first-indent">${Hu()}</p>
+        <p class="first-indent">${qu()}</p>
       </div>
     </div>
-  </section>`},U];xu(document.getElementById(`app`),Uu)})();
+  </section>`},U];Eu(document.getElementById(`app`),Ju)})();
